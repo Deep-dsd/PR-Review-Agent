@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: pr-review-agent
+    env: python
+    region: oregon
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn webhook_server:app
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GITHUB_TOKEN
+        sync: false
+      - key: WEBHOOK_SECRET
+        generateValue: true
+      - key: BOT_USERNAME
+        sync: false
+      - key: PORT
+        value: 10000
